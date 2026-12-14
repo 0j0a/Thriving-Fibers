@@ -1926,3 +1926,13 @@ textarea:focus-visible {
     animation-iteration-count: 1 !important;
   }
 }
+
+.sync-status {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.sync-status.is-warning {
+  color: #7a2c4d;
+}

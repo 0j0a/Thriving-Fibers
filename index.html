@@ -3,10 +3,466 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta http-equiv="refresh" content="0; url=./Closet%20catalog%20prototype.html">
+    <meta name="theme-color" content="#d7f34a">
+    <meta name="color-scheme" content="light dark">
     <title>Thri-Fi</title>
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="stylesheet" href="wardrobe.css">
   </head>
   <body>
-    <p><a href="./Closet%20catalog%20prototype.html">Open Thri-Fi</a></p>
+    <main id="authGate" class="auth-gate" aria-labelledby="authHeading">
+      <section class="auth-card">
+        <div class="brand auth-brand">
+          <span class="brand-mark" aria-hidden="true">T</span>
+          <div>
+            <strong>Thri-Fi</strong>
+            <small>Quiet closet tracking</small>
+          </div>
+        </div>
+
+        <div id="authConfigMessage" class="auth-message" role="status" hidden></div>
+        <div id="authError" class="auth-message auth-message--error" role="alert" hidden></div>
+
+        <form id="authForm" class="auth-form">
+          <div>
+            <p class="eyebrow text-uppercase">Your wardrobe, thoughtfully kept</p>
+            <h1 id="authHeading">Welcome back</h1>
+          </div>
+          <label>
+            <span>Email</span>
+            <input id="authEmail" type="email" autocomplete="email" required>
+          </label>
+          <label>
+            <span>Password</span>
+            <input id="authPassword" type="password" autocomplete="current-password" required>
+          </label>
+          <button id="authSubmit" class="primary-button full-width" type="submit">Sign in</button>
+          <button id="authModeToggle" class="auth-text-button" type="button">Create an account</button>
+          <button class="auth-text-button" type="button" data-auth-screen="reset">Forgot password?</button>
+        </form>
+
+        <form id="resetRequestForm" class="auth-form" hidden>
+          <div>
+            <p class="eyebrow text-uppercase">Account recovery</p>
+            <h1>Reset your password</h1>
+            <p>We’ll email you a link to choose a new password.</p>
+          </div>
+          <label>
+            <span>Email</span>
+            <input id="resetEmail" type="email" autocomplete="email" required>
+          </label>
+          <button class="primary-button full-width" type="submit">Send reset link</button>
+          <button class="auth-text-button" type="button" data-auth-screen="login">Back to sign in</button>
+        </form>
+
+        <form id="updatePasswordForm" class="auth-form" hidden>
+          <div>
+            <p class="eyebrow text-uppercase">Account recovery</p>
+            <h1>Choose a new password</h1>
+          </div>
+          <label>
+            <span>New password</span>
+            <input id="newPassword" type="password" autocomplete="new-password" minlength="6" required>
+          </label>
+          <button class="primary-button full-width" type="submit">Update password</button>
+        </form>
+      </section>
+    </main>
+
+    <div class="app-shell" hidden>
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">T</span>
+          <div>
+            <strong>Thri-Fi</strong>
+            <small>Quiet closet tracking</small>
+          </div>
+        </div>
+        <button class="ghost-button" type="button" data-view="settings">Settings</button>
+      </header>
+
+      <main class="main-panel">
+        <section id="closetView" class="view active" aria-label="Closet view">
+          <div id="overviewCard" class="overview-card">
+            <div id="segmentStrip" class="segment-strip"></div>
+            <div class="overview-row">
+              <p id="overviewSentence">Your pieces have been with you 0.0 years on average.</p>
+              <div class="mini-actions">
+                <button class="secondary-button" id="rediscoverBtn" type="button">Rediscover</button>
+                <button class="secondary-button" id="colourModeBtn" type="button">Colours</button>
+                <button class="secondary-button" id="filterToggleBtn" type="button">Filter</button>
+              </div>
+            </div>
+          </div>
+
+          <button id="deservesLoveLink" class="deserves-love-link" type="button" data-view="deservesLove">
+            Pieces that deserve love <span id="deservesLoveCount">0 pieces</span>
+          </button>
+
+          <div id="checkInCard" class="checkin-card" hidden></div>
+
+          <div id="catalogFilters" class="catalog-filters" hidden>
+            <label>
+              <span>Search</span>
+              <input id="queryInput" type="search" placeholder="Name, colour or fabric" autocomplete="off">
+            </label>
+            <label>
+              <span>Category</span>
+              <select id="categoryFilter"></select>
+            </label>
+            <label>
+              <span>Season</span>
+              <select id="seasonFilter"></select>
+            </label>
+            <label>
+              <span>Activity</span>
+              <select id="activityFilter"></select>
+            </label>
+            <label>
+              <span>Fabric</span>
+              <select id="fabricFilter"></select>
+            </label>
+          </div>
+
+          <div id="catalogGrid" class="catalog-grid" aria-live="polite"></div>
+        </section>
+
+        <section id="deservesLoveView" class="view deserves-love-view" aria-label="Pieces that deserve love" hidden>
+          <header class="deserves-love-header">
+            <button class="ghost-button" type="button" data-view="closet">← Closet</button>
+            <div>
+              <p class="eyebrow text-uppercase">A little more room</p>
+              <h1>Pieces that deserve love</h1>
+            </div>
+          </header>
+          <div id="deservesLoveGroups" class="deserves-love-groups" aria-live="polite"></div>
+        </section>
+
+        <section id="addView" class="view" aria-label="Add pieces view" hidden>
+          <div id="continueCard" class="continue-card" hidden>
+            <p class="eyebrow text-uppercase">Continue adding pieces</p>
+            <h2 id="continueCardTitle">0 photographed</h2>
+            <button id="continueImportBtn" class="secondary-button" type="button">Keep going</button>
+          </div>
+
+          <div class="panel">
+            <div class="queue-header">
+              <div>
+                <p class="eyebrow text-uppercase">Describe queue</p>
+                <h2 id="queueTitle">Capture all garments</h2>
+              </div>
+              <span id="queueCounter" class="counter">0 of 0</span>
+            </div>
+
+            <div class="progress-bar" aria-label="Description progress">
+              <span id="queueProgress" style="width: 0%"></span>
+            </div>
+
+            <div id="capturePanel" class="capture-panel">
+              <div class="capture-box">
+                <button id="uploadClosetBtn" class="primary-button full-width" type="button">Upload closet</button>
+                <input id="photoBatchInput" type="file" accept="image/*" multiple hidden>
+              </div>
+            </div>
+
+            <div id="queuedPreviewWrap" class="queued-preview-wrap" hidden>
+              <div class="queued-preview">
+                <img id="queuedPreviewImage" alt="Selected garment preview">
+              </div>
+              <p id="queuedPreviewText">Item preview</p>
+              <div class="queued-actions">
+                <button id="retakeQueuedPhotoBtn" class="secondary-button" type="button">Upload photo</button>
+                <button id="removeQueuedPhotoBtn" class="danger-button" type="button">Remove photo</button>
+              </div>
+            </div>
+
+            <form id="savePieceForm" class="piece-form">
+              <label>
+                <span>Category</span>
+                <select name="category">
+                  <option value="tops">tops</option>
+                  <option value="bottoms">bottoms</option>
+                  <option value="dresses">dresses</option>
+                  <option value="outerwear">outerwear</option>
+                  <option value="shoes">shoes</option>
+                  <option value="accessories">accessories</option>
+                  <option value="other">other</option>
+                </select>
+              </label>
+
+              <label>
+                <span>Fabric</span>
+                <select name="fabric">
+                  <option value="cotton">cotton</option>
+                  <option value="wool">wool</option>
+                  <option value="denim">denim</option>
+                  <option value="linen">linen</option>
+                  <option value="synthetic">synthetic</option>
+                  <option value="leather">leather</option>
+                  <option value="silk">silk</option>
+                  <option value="other">other</option>
+                </select>
+              </label>
+
+              <label>
+                <span>Name</span>
+                <input type="text" name="name" placeholder="Soft cotton cardigan">
+              </label>
+
+              <label>
+                <span>Colour</span>
+                <input type="color" name="color" value="#d3d8ae">
+              </label>
+
+              <label>
+                <span>Brand</span>
+                <input type="text" name="brand" placeholder="Optional">
+              </label>
+
+              <label>
+                <span>Size label</span>
+                <input type="text" name="sizeLabel" placeholder="Optional">
+              </label>
+
+              <label>
+                <span>Source</span>
+                <select name="source">
+                  <option value="new">new</option>
+                  <option value="secondhand">secondhand</option>
+                  <option value="gifted">gifted</option>
+                  <option value="swapped">swapped</option>
+                  <option value="inherited">inherited</option>
+                </select>
+              </label>
+
+              <label>
+                <span>Condition</span>
+                <select name="condition">
+                  <option value="good">good</option>
+                  <option value="needs_care">needs_care</option>
+                </select>
+              </label>
+
+              <label>
+                <span>Fit feedback</span>
+                <select name="fitFeedback">
+                  <option value="fits_well">fits_well</option>
+                  <option value="runs_small">runs_small</option>
+                  <option value="runs_large">runs_large</option>
+                </select>
+              </label>
+
+              <label>
+                <span>Year acquired</span>
+                <input type="number" name="yearAcquired" value="2024" min="1900" max="2100">
+              </label>
+
+              <label class="full-width">
+                <span>Note</span>
+                <textarea name="note" rows="3" placeholder="Optional"></textarea>
+              </label>
+
+              <div class="checkbox-row">
+                <label><input type="checkbox" name="seasons" value="spring"> spring</label>
+                <label><input type="checkbox" name="seasons" value="summer"> summer</label>
+                <label><input type="checkbox" name="seasons" value="autumn"> autumn</label>
+                <label><input type="checkbox" name="seasons" value="winter"> winter</label>
+              </div>
+
+              <div class="checkbox-row">
+                <label><input type="checkbox" name="activities" value="everyday"> everyday</label>
+                <label><input type="checkbox" name="activities" value="work"> work</label>
+                <label><input type="checkbox" name="activities" value="sport"> sport</label>
+                <label><input type="checkbox" name="activities" value="outdoor"> outdoor</label>
+                <label><input type="checkbox" name="activities" value="formal"> formal</label>
+              </div>
+
+              <button class="primary-button full-width" type="submit">Save to closet</button>
+            </form>
+          </div>
+        </section>
+
+        <section id="wornTodayView" class="view worn-today-view" aria-label="Worn today view" hidden>
+          <header class="worn-page-header">
+            <p class="eyebrow text-uppercase">Wardrobe log</p>
+            <h1>Worn today</h1>
+          </header>
+          <div class="worn-tabs" role="tablist" aria-label="Worn today views">
+            <button class="worn-tab is-active" type="button" role="tab" aria-selected="true" data-worn-tab="picker">Pick pieces</button>
+            <button class="worn-tab" type="button" role="tab" aria-selected="false" data-worn-tab="fits">Saved fits</button>
+          </div>
+
+          <div id="wornPickerPanel" class="worn-panel">
+            <div class="worn-filters">
+              <label>
+                <span>Search pieces</span>
+                <input id="wornSearch" type="search" placeholder="Name" autocomplete="off">
+              </label>
+              <label>
+                <span>Category</span>
+                <select id="wornCategoryFilter"></select>
+              </label>
+              <div class="worn-colour-filter">
+                <span>Colour</span>
+                <div id="wornColourFilters" class="worn-colour-swatches"></div>
+              </div>
+            </div>
+            <section id="recentlyWornSection" class="recently-worn-section" aria-labelledby="recentlyWornTitle">
+              <h2 id="recentlyWornTitle">Recently worn</h2>
+              <div id="recentlyWornList" class="recently-worn-list"></div>
+            </section>
+            <div id="wornPieceGrid" class="worn-piece-grid" aria-live="polite"></div>
+            <div class="worn-selection-tray">
+              <span id="wornSelectionCount">0 pieces selected</span>
+              <button id="seeOutfitBtn" class="primary-button" type="button" disabled>See outfit</button>
+            </div>
+          </div>
+
+          <section id="wornOutfitOverview" class="worn-outfit-overview" hidden aria-labelledby="wornOutfitTitle">
+            <div class="worn-overview-heading">
+              <button id="backToWornPickerBtn" class="ghost-button" type="button">← Back</button>
+              <div>
+                <p class="eyebrow text-uppercase">Outfit overview</p>
+                <h2 id="wornOutfitTitle">Today's outfit</h2>
+              </div>
+            </div>
+            <div id="wornOutfitCollage" class="worn-outfit-collage"></div>
+            <div class="worn-log-controls">
+              <label>
+                <span>Wear date</span>
+                <input id="wearDateInput" type="date">
+              </label>
+              <button id="logWornOutfitBtn" class="primary-button" type="button">Wore this today</button>
+            </div>
+            <form id="saveFitForm" class="save-fit-form">
+              <label>
+                <span>Fit name (optional)</span>
+                <input id="fitNameInput" type="text" placeholder="A name for this fit">
+              </label>
+              <button class="secondary-button" type="submit">Save as a fit</button>
+            </form>
+            <div id="savedFitActions" class="saved-fit-actions" hidden>
+              <button id="logSavedFitBtn" class="primary-button" type="button">Wore this today</button>
+              <button id="renameSavedFitBtn" class="secondary-button" type="button">Rename</button>
+              <button id="deleteSavedFitBtn" class="danger-button" type="button">Delete fit</button>
+            </div>
+          </section>
+
+          <section id="savedFitsPanel" class="saved-fits-panel" hidden aria-label="Saved fits">
+            <div id="savedFitsList" class="saved-fits-list" aria-live="polite"></div>
+          </section>
+        </section>
+
+        <section id="settingsView" class="view" aria-label="Settings view" hidden>
+          <div class="panel settings-panel">
+            <label>
+              <span>Check-in frequency</span>
+              <select id="frequencySetting">
+                <option value="weekly">weekly</option>
+                <option value="monthly">monthly</option>
+                <option value="never">never</option>
+              </select>
+            </label>
+
+            <label class="toggle-row">
+              <span>Show overview</span>
+              <input id="showOverviewToggle" type="checkbox" checked>
+            </label>
+
+            <button class="secondary-button wide" id="exportDataBtn" type="button">Export my data</button>
+            <p id="signedInEmail" class="signed-in-email"></p>
+            <p id="syncStatus" class="sync-status" role="status"></p>
+            <button class="secondary-button wide" id="signOutBtn" type="button">Sign out</button>
+            <p id="signOutError" class="sign-out-error" role="alert" hidden></p>
+            <button class="danger-button wide" id="deleteAccountBtn" type="button">Delete account and data</button>
+
+            <div class="extras-card">
+              <p class="eyebrow text-uppercase">Extras</p>
+              <p>Reserved for later.</p>
+            </div>
+          </div>
+
+          <section id="pastGarments" class="past-garments panel" aria-labelledby="pastGarmentsTitle">
+            <header class="past-garments-header">
+              <div>
+                <p class="eyebrow text-uppercase">Wardrobe history</p>
+                <h2 id="pastGarmentsTitle">Left my closet</h2>
+              </div>
+              <p id="pastGarmentsSummary" class="past-garments-summary"></p>
+            </header>
+            <div id="pastGarmentsList" class="past-garments-list" aria-live="polite"></div>
+          </section>
+        </section>
+      </main>
+
+      <nav class="bottom-nav" aria-label="Bottom navigation">
+        <button class="nav-item is-active" type="button" data-view="closet">Closet</button>
+        <button class="nav-item" type="button" data-view="wornToday">Worn today</button>
+        <button class="nav-item" type="button" data-view="add">Add pieces</button>
+        <button class="nav-item" type="button" data-view="settings">Settings</button>
+      </nav>
+    </div>
+
+    <aside id="detailCard" class="detail-card" role="dialog" aria-modal="true" aria-label="Item details" hidden></aside>
+
+    <div id="importOverlay" class="import-overlay" hidden>
+      <div class="import-panel">
+        <header class="import-header">
+          <div id="importDotRow" class="import-dot-row" aria-label="Pieces"></div>
+          <div class="import-header-meta">
+            <span id="importCounter">Piece 1 of 1</span>
+            <button id="jumpToUnfinishedBtn" class="secondary-button compact-button" type="button">Jump to first unfinished</button>
+            <button id="closeImportOverlay" class="ghost-button" type="button" aria-label="Close">×</button>
+          </div>
+        </header>
+
+        <div id="importIntro" class="import-intro">
+          <h2>Quick capture</h2>
+          <ol>
+            <li>Lay each piece flat, from above, near a window, with no flash.</li>
+            <li>Photograph the garment, then its label.</li>
+            <li>Describe now or later.</li>
+          </ol>
+          <p>Everything saves as you go. You can close this any time.</p>
+          <div class="intro-actions">
+            <button id="startImportBtn" class="primary-button" type="button">Start taking photos</button>
+            <button id="dismissImportIntroBtn" class="secondary-button" type="button">Don't show this again</button>
+          </div>
+        </div>
+
+        <div id="importContent" class="import-content" hidden>
+          <div class="import-tabs">
+            <button class="import-tab is-active" type="button" data-import-tab="photos">Photos</button>
+            <button class="import-tab" type="button" data-import-tab="details">Details</button>
+          </div>
+
+          <div id="importTabBody" class="import-tab-body"></div>
+        </div>
+
+        <section id="importFinish" class="import-finish" hidden aria-labelledby="finishImportHeading">
+          <h2 id="finishImportHeading">A few pieces have room for more</h2>
+          <p id="finishImportMessage"></p>
+          <div id="finishImportGrid" class="finish-import-grid"></div>
+          <div class="finish-actions">
+            <button id="finishLaterBtn" class="secondary-button" type="button">Finish later</button>
+            <button id="doneImportBtn" class="primary-button" type="button">Done</button>
+          </div>
+        </section>
+
+        <footer class="import-footer">
+          <span id="importStatus">All saved</span>
+          <div class="import-footer-actions">
+            <button id="finishImportBtn" class="secondary-button" type="button">Finish</button>
+            <button id="saveAndCloseImportBtn" class="primary-button" type="button">Save and close</button>
+          </div>
+        </footer>
+      </div>
+    </div>
+
+    <input id="importPhotoInput" type="file" accept="image/*" hidden>
+    <div id="toast" class="toast" hidden></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+    <script type="module" src="js/main.js"></script>
   </body>
 </html>
