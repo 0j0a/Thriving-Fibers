@@ -10,6 +10,7 @@ export const state = {
   showOverview: true,
   frequency: 'weekly',
   importIntroDismissed: false,
+  welcomeSeen: false,
   loveDismissed: { itemIds: [], checkInIds: [] },
 
   // Import draft, kept on this device only

@@ -43,6 +43,19 @@ Deploy the repository root as a static site (Netlify: no build command, publish 
 - Wardrobe data saved in the browser by earlier versions is uploaded automatically the first time you sign in.
 - "Delete account and data" removes all photos, rows and the account itself.
 
+## Tester feedback
+
+- New accounts see a short welcome screen on first sign-in; it can be reopened under **Settings → About this test**.
+- **Feedback** (top bar, or Settings → Give feedback) saves to the `feedback` table, together with the screen the tester was on, their browser and screen size. Testers can only send feedback, not read it.
+- Read it in the Supabase dashboard under **Table Editor → feedback**, or with the tester's email in the **SQL Editor**:
+
+```sql
+select f.created_at, u.email, f.kind, f.view, f.message, f.user_agent
+from public.feedback f
+join auth.users u on u.id = f.user_id
+order by f.created_at desc;
+```
+
 ## Code layout
 
 | Path | What it does |
@@ -55,6 +68,6 @@ Deploy the repository root as a static site (Netlify: no build command, publish 
 | `js/sync-core.js` | Pure row mapping and change detection for sync |
 | `js/domain.js` | Pure wardrobe logic (segments, filters, check-ins) |
 | `js/html.js` | `esc()` and `safeColor()` for safe HTML |
-| `js/views/` | One module per screen |
+| `js/views/` | One module per screen (`tester.js`: welcome screen and feedback form) |
 | `supabase/schema.sql` | Database, storage and security setup |
 | `tests/` | Unit tests (`npm test`) |
