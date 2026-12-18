@@ -1,14 +1,40 @@
 "use strict";
 
-const CACHE_NAME = "forever-wardrobe-shell-v4";
+// Network first for the app's own files, so updates arrive right away, with
+// the cache as offline fallback. The pinned Supabase library from the CDN is
+// cache first because its URL never changes. Supabase API and Storage
+// requests are never cached.
+
+const CACHE_NAME = "thrifi-shell-v5";
+const SUPABASE_LIBRARY = "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js";
 const APP_SHELL = [
-  "./Closet%20catalog%20prototype.html",
+  "./",
+  "./index.html",
   "./wardrobe.css",
-  "./auth-config.js",
-  "./auth.js",
-  "./app.js",
   "./manifest.webmanifest",
-  "./wardrobe-icon.svg"
+  "./wardrobe-icon.svg",
+  "./js/main.js",
+  "./js/auth.js",
+  "./js/config.js",
+  "./js/supabase.js",
+  "./js/state.js",
+  "./js/store.js",
+  "./js/sync-core.js",
+  "./js/photos.js",
+  "./js/constants.js",
+  "./js/domain.js",
+  "./js/dates.js",
+  "./js/html.js",
+  "./js/toast.js",
+  "./js/actions.js",
+  "./js/render.js",
+  "./js/views/catalog.js",
+  "./js/views/detail.js",
+  "./js/views/love.js",
+  "./js/views/settings.js",
+  "./js/views/import.js",
+  "./js/views/worn.js",
+  SUPABASE_LIBRARY
 ];
 
 self.addEventListener("install", event => {
@@ -26,11 +52,27 @@ self.addEventListener("activate", event => {
 });
 
 self.addEventListener("fetch", event => {
-  if (event.request.method !== "GET" || new URL(event.request.url).origin !== self.location.origin) return;
+  const { request } = event;
+  if (request.method !== "GET") return;
+
+  if (request.url === SUPABASE_LIBRARY) {
+    event.respondWith(caches.match(request).then(cached => cached || fetch(request)));
+    return;
+  }
+
+  if (new URL(request.url).origin !== self.location.origin) return;
+
   event.respondWith(
-    fetch(event.request).then(response => {
-      if (response.ok) caches.open(CACHE_NAME).then(cache => cache.put(event.request, response.clone()));
+    fetch(request).then(response => {
+      if (response.ok) {
+        const copy = response.clone();
+        caches.open(CACHE_NAME).then(cache => cache.put(request, copy));
+      }
       return response;
-    }).catch(() => caches.match(event.request).then(cached => cached || caches.match(APP_SHELL[0])))
+    }).catch(() => caches.match(request).then(cached => {
+      if (cached) return cached;
+      if (request.mode === "navigate") return caches.match("./index.html");
+      return Response.error();
+    }))
   );
 });

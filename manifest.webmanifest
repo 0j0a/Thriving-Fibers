@@ -1,8 +1,8 @@
 {
-  "name": "forever wardrobe",
-  "short_name": "forever wardrobe",
+  "name": "Thri-Fi",
+  "short_name": "Thri-Fi",
   "description": "A considered catalog of the clothes you own and wear.",
-  "start_url": "./Closet%20catalog%20prototype.html",
+  "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "background_color": "#f7f4fb",

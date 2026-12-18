@@ -1,6 +1,7 @@
-"use strict";
+// Sign-in, sign-up, password recovery and sign-out screens.
+import { createSupabaseClient } from './supabase.js';
 
-(() => {
+export function startAuth({ onAuthenticated }) {
   const gate = document.getElementById("authGate");
   const appShell = document.querySelector(".app-shell");
   const authForm = document.getElementById("authForm");
@@ -55,7 +56,7 @@
     document.getElementById("signedInEmail").textContent = user.email || "";
     if (initializedUserId !== user.id) {
       initializedUserId = user.id;
-      document.dispatchEvent(new CustomEvent("thrifi:authenticated", { detail: { user } }));
+      onAuthenticated(user);
     }
   }
 
@@ -164,30 +165,15 @@
   });
 
   async function initializeAuth() {
-    const url = window.THRIFI_SUPABASE_URL;
-    const anonKey = window.THRIFI_SUPABASE_ANON_KEY;
-    if (!url || !anonKey) {
+    try {
+      supabaseClient = createSupabaseClient();
+    } catch (error) {
       setAuthAvailable(false);
-      setupNotice = "Add your Supabase project URL and public anon key to auth-config.js to enable authentication.";
-      showMessage("", false);
-      return;
-    }
-    if (!/^https?:$/.test(window.location.protocol)) {
-      setAuthAvailable(false);
-      setupNotice = "Open Thri-Fi from its local or deployed web server to use authentication.";
-      showMessage("", false);
-      return;
-    }
-    if (!window.supabase || typeof window.supabase.createClient !== "function") {
-      setAuthAvailable(false);
-      setupNotice = "The Supabase client could not load. Check your internet connection and reload.";
+      setupNotice = error.message;
       showMessage("", false);
       return;
     }
 
-    supabaseClient = window.supabase.createClient(url, anonKey, {
-      auth: { detectSessionInUrl: true }
-    });
     setAuthAvailable(true);
     const { data: { subscription } } = supabaseClient.auth.onAuthStateChange((event, session) => {
       if (event === "PASSWORD_RECOVERY") {
@@ -214,4 +200,4 @@
   initializeAuth().catch(error => {
     showMessage(error.message || "Could not initialize authentication.", true);
   });
-})();
+}
