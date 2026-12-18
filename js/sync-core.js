@@ -90,6 +90,7 @@ export function settingsToRow(settings) {
     show_overview: settings.show_overview !== false,
     frequency: settings.frequency || 'weekly',
     import_intro_dismissed: Boolean(settings.import_intro_dismissed),
+    welcome_seen: Boolean(settings.welcome_seen),
     love_dismissed: normalizeLoveDismissed(settings.love_dismissed)
   };
 }

@@ -11,6 +11,7 @@ import { bindLove } from './views/love.js';
 import { bindSettings } from './views/settings.js';
 import { bindImport, closeImportOverlay, isImportOverlayOpen } from './views/import.js';
 import { bindWorn } from './views/worn.js';
+import { bindTester, closeTesterDialog, maybeShowWelcome } from './views/tester.js';
 
 if ('serviceWorker' in navigator && /^https?:$/.test(window.location.protocol)) {
   window.addEventListener('load', () => {
@@ -30,6 +31,7 @@ function bindGlobal() {
 
   document.addEventListener('keydown', event => {
     if (event.key !== 'Escape') return;
+    if (closeTesterDialog()) return;
     if (isImportOverlayOpen()) {
       closeImportOverlay();
       return;
@@ -50,7 +52,8 @@ function startApp(user) {
   bindSettings();
   bindImport();
   bindWorn();
-  initStore(user.id, renderAll);
+  bindTester();
+  initStore(user.id, renderAll).then(maybeShowWelcome);
 }
 
 startAuth({ onAuthenticated: startApp });

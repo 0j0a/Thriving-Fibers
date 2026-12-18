@@ -43,6 +43,7 @@ test('settings rows are normalised', () => {
     show_overview: true,
     frequency: 'weekly',
     import_intro_dismissed: false,
+    welcome_seen: false,
     love_dismissed: { itemIds: [], checkInIds: ['c'] }
   });
 });

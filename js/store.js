@@ -89,6 +89,7 @@ function currentSettingsRow() {
     show_overview: state.showOverview,
     frequency: state.frequency,
     import_intro_dismissed: state.importIntroDismissed,
+    welcome_seen: state.welcomeSeen,
     love_dismissed: state.loveDismissed
   });
 }
@@ -98,6 +99,7 @@ function applySettingsRow(row) {
   state.showOverview = settings.show_overview;
   state.frequency = settings.frequency;
   state.importIntroDismissed = settings.import_intro_dismissed;
+  state.welcomeSeen = settings.welcome_seen;
   state.loveDismissed = settings.love_dismissed;
 }
 
@@ -347,6 +349,18 @@ export const saveSettings = save;
 // The import draft stays on this device only.
 export function saveImportDraft() {
   return writeJson(scopedKey(DRAFT_KEY), state.importPieces);
+}
+
+// Feedback is write-only for testers: it is inserted directly and never
+// cached or synced back.
+export async function sendFeedback({ kind, message, context }) {
+  const { error } = await getSupabase().from('feedback').insert({
+    user_id: userId,
+    kind,
+    message,
+    ...context
+  });
+  if (error) throw error;
 }
 
 export function getUserId() {
