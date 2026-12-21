@@ -1936,3 +1936,92 @@ textarea:focus-visible {
 .sync-status.is-warning {
   color: #7a2c4d;
 }
+
+.topbar-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.tester-card {
+  display: grid;
+  gap: 10px;
+}
+
+.tester-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tester-dialog h2 {
+  margin: 6px 0 10px;
+  padding-right: 40px;
+  font-size: 1.3rem;
+}
+
+.tester-dialog h3 {
+  margin: 18px 0 6px;
+  font-size: 1rem;
+}
+
+.tester-dialog p,
+.tester-dialog li {
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+.tester-dialog ul {
+  margin: 0;
+  padding-left: 1.2rem;
+}
+
+.tester-dialog li + li {
+  margin-top: 4px;
+}
+
+.feedback-form {
+  display: grid;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.feedback-kinds {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.feedback-kinds legend {
+  margin-bottom: 6px;
+  font-weight: 700;
+}
+
+.feedback-kind {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0.45rem 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.feedback-kind:has(input:checked) {
+  border-color: var(--accent);
+  background: var(--chartreuse);
+  color: #1c141d;
+}
+
+.feedback-note {
+  margin: 0;
+  font-size: 0.8rem;
+}
+
+.feedback-error {
+  margin: 0;
+  color: #7a2c4d;
+  font-size: 0.85rem;
+}

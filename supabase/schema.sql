@@ -74,6 +74,29 @@ create table if not exists public.user_settings (
   updated_at timestamptz not null default now()
 );
 
+-- Added for the tester welcome screen (December 2026).
+alter table public.user_settings add column if not exists welcome_seen boolean not null default false;
+
+-- Tester feedback. Testers can only add feedback; reading it happens in the
+-- Supabase dashboard (Table Editor -> feedback), which bypasses RLS.
+create table if not exists public.feedback (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid not null default auth.uid() references auth.users (id) on delete cascade,
+  kind text not null default 'other' check (kind in ('bug', 'confusing', 'idea', 'other')),
+  message text not null check (char_length(message) between 1 and 2000),
+  view text,
+  user_agent text,
+  screen_size text,
+  app_version text,
+  created_at timestamptz not null default now()
+);
+
+alter table public.feedback enable row level security;
+drop policy if exists "Testers can send feedback" on public.feedback;
+create policy "Testers can send feedback" on public.feedback
+  for insert to authenticated
+  with check ((select auth.uid()) = user_id);
+
 -- Keep updated_at current on every change.
 create or replace function public.touch_updated_at()
 returns trigger
