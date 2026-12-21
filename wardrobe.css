@@ -32,11 +32,10 @@ body {
   padding: 0;
 }
 
-#authGate[hidden],
-.auth-form[hidden],
-.auth-message[hidden],
-.app-shell[hidden] {
-  display: none;
+/* The hidden attribute must always win over component display rules
+   (display: grid/flex on a class would otherwise keep it visible). */
+[hidden] {
+  display: none !important;
 }
 
 .auth-gate {
