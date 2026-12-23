@@ -38,6 +38,16 @@
   --scrim: rgba(13, 21, 9, 0.6);
   --font-pixel: 'Press Start 2P', 'Courier New', monospace;
   accent-color: var(--ink);
+  /* Pixel corners: a rectangle with each 3px corner cut away. */
+  --pixel-corners: polygon(
+    3px 0, calc(100% - 3px) 0, calc(100% - 3px) 3px, 100% 3px,
+    100% calc(100% - 3px), calc(100% - 3px) calc(100% - 3px),
+    calc(100% - 3px) 100%, 3px 100%, 3px calc(100% - 3px),
+    0 calc(100% - 3px), 0 3px, 3px 3px
+  );
+  /* Raised look shared by the HP bar and buttons: shine on top, shadow below. */
+  --bevel: inset 0 3px 0 rgba(255, 255, 255, 0.35), inset 0 -4px 0 rgba(0, 0, 0, 0.22);
+  --bevel-pressed: inset 0 4px 0 rgba(0, 0, 0, 0.22);
   font-family: 'VT323', 'Courier New', monospace;
   /* VT323 draws small for its size; this scales it to a readable height. */
   font-size-adjust: 0.52;
@@ -353,18 +363,9 @@ textarea:focus-visible {
   align-items: center;
 }
 
-/* Pixel corners: a rectangle with each corner cut away by --notch. */
 .hp-heart,
 .health-bar {
-  --notch: 3px;
-  clip-path: polygon(
-    var(--notch) 0, calc(100% - var(--notch)) 0,
-    calc(100% - var(--notch)) var(--notch), 100% var(--notch),
-    100% calc(100% - var(--notch)), calc(100% - var(--notch)) calc(100% - var(--notch)),
-    calc(100% - var(--notch)) 100%, var(--notch) 100%,
-    var(--notch) calc(100% - var(--notch)), 0 calc(100% - var(--notch)),
-    0 var(--notch), var(--notch) var(--notch)
-  );
+  clip-path: var(--pixel-corners);
 }
 
 .hp-heart {
@@ -405,7 +406,7 @@ textarea:focus-visible {
   padding: 4px 2px;
   background: var(--hp-color);
   /* Shine on top, shadow underneath, so the bar looks raised. */
-  box-shadow: inset 0 4px 0 rgba(255, 255, 255, 0.45), inset 0 -5px 0 rgba(0, 0, 0, 0.2);
+  box-shadow: var(--bevel);
   color: var(--olive);
   font-family: var(--font-pixel);
   font-size-adjust: none;
@@ -2206,4 +2207,27 @@ h2 {
 .danger-button,
 .nav-item {
   border-width: 2px;
+  clip-path: var(--pixel-corners);
+  box-shadow: var(--bevel);
+}
+
+/* Pressed: the button sinks in, like a console button. */
+.primary-button:active,
+.secondary-button:active,
+.ghost-button:active,
+.danger-button:active,
+.nav-item:active {
+  transform: translateY(1px);
+  box-shadow: var(--bevel-pressed);
+}
+
+/* The pixel corners would cut off an outline drawn outside the button, so the
+   keyboard focus ring sits just inside the edge instead. */
+.primary-button:focus-visible,
+.secondary-button:focus-visible,
+.ghost-button:focus-visible,
+.danger-button:focus-visible,
+.nav-item:focus-visible {
+  outline: 3px dashed currentColor;
+  outline-offset: -7px;
 }
