@@ -2205,7 +2205,9 @@ h2 {
 .secondary-button,
 .ghost-button,
 .danger-button,
-.nav-item {
+.nav-item,
+.checkin-actions button,
+.detail-actions button {
   border-width: 2px;
   clip-path: var(--pixel-corners);
   box-shadow: var(--bevel);
@@ -2216,7 +2218,9 @@ h2 {
 .secondary-button:active,
 .ghost-button:active,
 .danger-button:active,
-.nav-item:active {
+.nav-item:active,
+.checkin-actions button:active,
+.detail-actions button:active {
   transform: translateY(1px);
   box-shadow: var(--bevel-pressed);
 }
@@ -2227,7 +2231,9 @@ h2 {
 .secondary-button:focus-visible,
 .ghost-button:focus-visible,
 .danger-button:focus-visible,
-.nav-item:focus-visible {
+.nav-item:focus-visible,
+.checkin-actions button:focus-visible,
+.detail-actions button:focus-visible {
   outline: 3px dashed currentColor;
   outline-offset: -7px;
 }
