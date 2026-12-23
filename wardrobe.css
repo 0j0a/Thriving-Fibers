@@ -37,6 +37,7 @@
   --focus-ring: rgba(27, 42, 18, 0.55);
   --scrim: rgba(13, 21, 9, 0.6);
   --font-pixel: 'Press Start 2P', 'Courier New', monospace;
+  accent-color: var(--ink);
   font-family: 'VT323', 'Courier New', monospace;
   /* VT323 draws small for its size; this scales it to a readable height. */
   font-size-adjust: 0.52;
@@ -345,7 +346,7 @@ textarea:focus-visible {
   min-width: 2.2em;
   border: 0;
   padding: 4px 2px;
-  font-size: 0.68rem;
+  font-size: 0.95rem;
   font-weight: 700;
   color: var(--ink);
   cursor: pointer;
@@ -1604,7 +1605,6 @@ textarea:focus-visible {
   height: 100%;
   place-items: center;
   background: var(--tile-color);
-  color: var(--ink);
   font-size: 0.72rem;
   text-transform: capitalize;
 }
@@ -1935,9 +1935,16 @@ textarea:focus-visible {
   display: grid;
   place-items: center;
   background: var(--tile-color);
-  color: var(--ink);
   font-size: 0.7rem;
   text-transform: capitalize;
+}
+
+/* Category label on a garment-coloured tile. Fixed colours, not the theme's,
+   so it stays readable on any garment colour in light and dark mode. */
+.tile-label {
+  padding: 2px 6px;
+  background: var(--olive);
+  color: var(--pea);
 }
 
 .love-item-identity h3 {

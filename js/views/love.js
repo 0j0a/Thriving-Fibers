@@ -15,7 +15,7 @@ function renderLoveRow(group, entry) {
   const src = photoSrc(item.photo);
   const image = src
     ? `<img src="${esc(src)}" alt="">`
-    : `<span class="love-item-placeholder" style="--tile-color:${safeColor(item.colors?.[0], '#d8d8c8')}">${esc(item.category || 'Garment')}</span>`;
+    : `<span class="love-item-placeholder" style="--tile-color:${safeColor(item.colors?.[0], '#d8d8c8')}"><span class="tile-label">${esc(item.category || 'Garment')}</span></span>`;
   const keepAttrs = group.key === 'waiting' ? `data-check-in-id="${esc(entry.checkIn.id)}"` : '';
   const primaryAction = group.key === 'repair'
     ? `<button class="secondary-button" type="button" data-love-action="repair" data-item-id="${id}">Mark as repaired</button>`

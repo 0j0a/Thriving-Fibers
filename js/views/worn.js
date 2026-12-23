@@ -15,7 +15,7 @@ function itemImage(item, alt, placeholderClass) {
   const src = photoSrc(item.photo);
   return src
     ? `<img src="${esc(src)}" alt="${esc(alt)}">`
-    : `<span class="${placeholderClass}" style="--tile-color:${colorOf(item)}">${esc(item.category)}</span>`;
+    : `<span class="${placeholderClass}" style="--tile-color:${colorOf(item)}"><span class="tile-label">${esc(item.category)}</span></span>`;
 }
 
 export function renderWornToday() {
