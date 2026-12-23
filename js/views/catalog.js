@@ -13,6 +13,9 @@ import { renderAll } from '../render.js';
 
 const SEGMENT_ORDER = ['in_rotation', 'needs_care', 'rarely_worn', 'ready_to_pass_on', 'not_reviewed'];
 
+// Pixel heart for the Closet HP bar, 7 x 6 pixels, drawn in the text colour.
+const HEART_SVG = '<svg viewBox="0 0 7 6" fill="currentColor" shape-rendering="crispEdges"><path d="M1 0h2v1h1V0h2v1h1v2H6v1H5v1H4v1H3V5H2V4H1V3H0V1h1z"/></svg>';
+
 export function renderOverview() {
   const active = getActiveItems(state.items);
   const average = averageYears(active);
@@ -40,7 +43,21 @@ export function renderOverview() {
         </button>
       `;
     }).join('');
-    strip.innerHTML = `<div class="health-bar" role="group" aria-label="Closet health overview">${barMarkup}</div>`;
+    const inRotation = segments.find(segment => segment.key === 'in_rotation')?.count || 0;
+    const keyMarkup = segments.map(({ key, label }) =>
+      `<li><span class="hp-swatch health-segment--${key}" aria-hidden="true"></span>${esc(label)}</li>`
+    ).join('');
+    strip.innerHTML = `
+      <div class="hp-head">
+        <span>Closet HP</span>
+        <span title="Pieces in rotation out of all pieces">${inRotation}/${active.length}</span>
+      </div>
+      <div class="hp-row">
+        <span class="hp-heart" aria-hidden="true">${HEART_SVG}</span>
+        <div class="health-bar" role="group" aria-label="Closet health overview">${barMarkup}</div>
+      </div>
+      <ul class="hp-key" aria-hidden="true">${keyMarkup}</ul>
+    `;
   }
 
   document.getElementById('showOverviewToggle').checked = state.showOverview;

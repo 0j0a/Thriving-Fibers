@@ -1,47 +1,80 @@
-:root {
-  color-scheme: light;
-  --bg: #f3efe9;
-  --panel: #fffdf8;
-  --panel-strong: #f8f3ea;
-  --ink: #2f1d2d;
-  --muted: #655a69;
-  --line: #e7dfe4;
-  --chartreuse: #d7f34a;
-  --lavender: #d3c1ef;
-  --sage: #dfe9b8;
-  --rose: #f5c3b9;
-  --shadow: 0 18px 46px rgba(35, 17, 42, 0.12);
-  --accent: #432250;
-  --chip: #f4ebff;
-  --on-accent: #ffffff;
-  --on-chartreuse: #432250;
-  --surface-rgb: 255, 255, 255;
-  --danger: #7a2c4d;
-  --focus-ring: rgba(67, 34, 80, 0.35);
-  font-family: 'DM Sans', Arial, sans-serif;
+/* Retro handheld look: two colours, dark olive and pea green, like an old
+   pocket game screen. Light mode is olive on pea, dark mode swaps them.
+   Garment colours chosen by the user still show in their own colour. */
+@font-face {
+  font-family: 'Press Start 2P';
+  src: url('fonts/press-start-2p.woff2') format('woff2');
+  font-display: swap;
 }
 
-/* Dark mode follows the phone's system setting. Pastel fills (chartreuse,
-   health bar, colour swatches) keep dark text in both themes. */
+@font-face {
+  font-family: 'VT323';
+  src: url('fonts/vt323.woff2') format('woff2');
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+  --olive: #1b2a12;
+  --pea: #b4cc5a;
+  --bg: var(--pea);
+  --panel: #bed566;
+  --panel-strong: #a9c14f;
+  --ink: var(--olive);
+  --muted: #34481f;
+  --line: var(--olive);
+  --chartreuse: var(--olive);
+  --lavender: #8fa83f;
+  --sage: #a9c14f;
+  --rose: #8fa83f;
+  --shadow: none;
+  --accent: var(--olive);
+  --chip: #a9c14f;
+  --on-accent: var(--pea);
+  --on-chartreuse: var(--pea);
+  --surface-rgb: 190, 213, 102;
+  --danger: var(--olive);
+  --focus-ring: rgba(27, 42, 18, 0.55);
+  --scrim: rgba(13, 21, 9, 0.6);
+  --font-pixel: 'Press Start 2P', 'Courier New', monospace;
+  accent-color: var(--ink);
+  /* Pixel corners: a rectangle with each 3px corner cut away. */
+  --pixel-corners: polygon(
+    3px 0, calc(100% - 3px) 0, calc(100% - 3px) 3px, 100% 3px,
+    100% calc(100% - 3px), calc(100% - 3px) calc(100% - 3px),
+    calc(100% - 3px) 100%, 3px 100%, 3px calc(100% - 3px),
+    0 calc(100% - 3px), 0 3px, 3px 3px
+  );
+  /* Raised look shared by the HP bar and buttons: shine on top, shadow below. */
+  --bevel: inset 0 3px 0 rgba(255, 255, 255, 0.35), inset 0 -4px 0 rgba(0, 0, 0, 0.22);
+  --bevel-pressed: inset 0 4px 0 rgba(0, 0, 0, 0.22);
+  font-family: 'VT323', 'Courier New', monospace;
+  /* VT323 draws small for its size; this scales it to a readable height. */
+  font-size-adjust: 0.52;
+}
+
+/* Dark mode follows the phone's system setting: pea green on dark olive. */
 @media (prefers-color-scheme: dark) {
   :root {
     color-scheme: dark;
-    --bg: #17121a;
-    --panel: #211a25;
-    --panel-strong: #2a2130;
-    --ink: #f1e9f0;
-    --muted: #b5a8b8;
-    --line: #3a3040;
-    --lavender: #6d5a8c;
-    --sage: #4b5634;
-    --rose: #7a4a44;
-    --shadow: 0 18px 46px rgba(0, 0, 0, 0.45);
-    --accent: #d3c1ef;
-    --chip: #2f2638;
-    --on-accent: #1c141d;
-    --surface-rgb: 36, 28, 41;
-    --danger: #f2a7bf;
-    --focus-ring: rgba(211, 193, 239, 0.6);
+    --bg: var(--olive);
+    --panel: #22341a;
+    --panel-strong: #2b4120;
+    --ink: var(--pea);
+    --muted: #94ab4c;
+    --line: var(--pea);
+    --chartreuse: var(--pea);
+    --lavender: #5d7530;
+    --sage: #2b4120;
+    --rose: #5d7530;
+    --accent: var(--pea);
+    --chip: #2b4120;
+    --on-accent: var(--olive);
+    --on-chartreuse: var(--olive);
+    --surface-rgb: 34, 52, 26;
+    --danger: var(--pea);
+    --focus-ring: rgba(180, 204, 90, 0.6);
+    --scrim: rgba(5, 9, 3, 0.75);
   }
 }
 
@@ -144,8 +177,8 @@ body {
 }
 
 .auth-message--error {
-  border-color: rgba(185, 66, 114, 0.25);
-  background: rgba(245, 195, 185, 0.25);
+  border: 2px dashed var(--danger);
+  background: transparent;
   color: var(--danger);
 }
 
@@ -206,11 +239,9 @@ textarea:focus-visible {
   place-items: center;
   width: 32px;
   height: 32px;
-  border-radius: 50%;
-  background: var(--chartreuse);
-  color: var(--on-chartreuse);
-  font-weight: 700;
-  font-size: 1.15rem;
+  background: var(--ink);
+  -webkit-mask: url('icons/logo-mark.svg') center / contain no-repeat;
+  mask: url('icons/logo-mark.svg') center / contain no-repeat;
 }
 
 .brand strong {
@@ -256,12 +287,12 @@ textarea:focus-visible {
   border-color: transparent;
   background: var(--chartreuse);
   color: var(--on-chartreuse);
-  box-shadow: 0 6px 20px rgba(215, 243, 74, 0.28);
 }
 
 .danger-button {
-  border-color: rgba(185, 66, 114, 0.2);
-  background: rgba(245, 195, 185, 0.2);
+  border-style: dashed;
+  border-color: var(--danger);
+  background: transparent;
   color: var(--danger);
 }
 
@@ -307,14 +338,61 @@ textarea:focus-visible {
   padding: 16px 16px 10px;
 }
 
+/* Closet HP: a video-game health bar. The one place that uses more than the
+   app's two colours, so it stands out. The section colours, and the dark text
+   on them, are the same in light and dark mode. */
+.health-segment--in_rotation { --hp-color: #3fb3a3; }
+.health-segment--rarely_worn { --hp-color: #e9c46a; }
+.health-segment--needs_care { --hp-color: #f08a5d; }
+.health-segment--ready_to_pass_on { --hp-color: #c48bd6; }
+.health-segment--not_reviewed { --hp-color: #d8c9a3; }
+
+.hp-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  font-family: var(--font-pixel);
+  font-size-adjust: none;
+  font-size: 0.7rem;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.hp-row {
+  display: flex;
+  align-items: center;
+}
+
+.hp-heart,
+.health-bar {
+  clip-path: var(--pixel-corners);
+}
+
+.hp-heart {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  background: var(--ink);
+  color: var(--bg);
+}
+
+.hp-heart svg {
+  width: 24px;
+  height: 21px;
+}
+
 .health-bar {
   display: flex;
-  overflow: hidden;
-  width: 100%;
-  min-height: 22px;
-  border-radius: 999px;
-  background: var(--panel-strong);
-  border: 1px solid var(--line);
+  flex: 1;
+  gap: 3px;
+  min-width: 0;
+  margin-left: -3px;
+  padding: 4px 4px 4px 7px;
+  background: var(--ink);
 }
 
 .health-segment {
@@ -322,35 +400,56 @@ textarea:focus-visible {
   flex: 1 1 0;
   align-items: center;
   justify-content: center;
-  min-width: 2.2em;
+  min-width: 2.6em;
+  min-height: 28px;
   border: 0;
   padding: 4px 2px;
-  font-size: 0.68rem;
-  font-weight: 700;
-  color: rgba(0, 0, 0, 0.7);
+  background: var(--hp-color);
+  /* Shine on top, shadow underneath, so the bar looks raised. */
+  box-shadow: var(--bevel);
+  color: var(--olive);
+  font-family: var(--font-pixel);
+  font-size-adjust: none;
+  font-size: 0.62rem;
   cursor: pointer;
 }
 
-.health-segment + .health-segment {
-  border-left: 1px solid rgba(0, 0, 0, 0.12);
+.health-segment:focus-visible {
+  outline: 3px dashed var(--olive);
+  outline-offset: -6px;
 }
 
-/* Colours are tied to the section, not its position, so they stay the same
-   when an empty section is left out. */
-.health-segment--in_rotation { background: #dfecc2; }
-.health-segment--needs_care { background: #f9d5ac; }
-.health-segment--rarely_worn { background: #e2dabd; }
-.health-segment--ready_to_pass_on { background: #d9c5ef; }
-.health-segment--not_reviewed { background: #e7e7e7; }
+.health-segment.is-active {
+  box-shadow: inset 0 0 0 3px var(--olive), inset 0 0 0 5px #ffffff;
+}
+
+.hp-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.95rem;
+}
+
+.hp-key li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.hp-swatch {
+  width: 12px;
+  height: 12px;
+  background: var(--hp-color);
+  outline: 2px solid var(--ink);
+}
 
 .health-empty {
   margin: 0;
   color: var(--muted);
   font-size: 0.85rem;
-}
-
-.health-segment.is-active {
-  box-shadow: inset 0 0 0 2px rgba(67, 34, 80, 0.7);
 }
 
 .overview-row {
@@ -523,7 +622,6 @@ textarea:focus-visible {
   place-items: end start;
   height: 146px;
   padding: 10px;
-  background: linear-gradient(135deg, rgba(var(--surface-rgb), 0.46), transparent 60%);
 }
 
 .piece-photo span {
@@ -651,7 +749,7 @@ textarea:focus-visible {
   display: block;
   height: 100%;
   border-radius: inherit;
-  background: linear-gradient(90deg, var(--lavender), var(--chartreuse));
+  background: var(--chartreuse);
 }
 
 .capture-panel {
@@ -758,7 +856,7 @@ textarea:focus-visible {
   padding: 16px;
   border: 1px dashed var(--line);
   border-radius: 16px;
-  background: rgba(244, 235, 255, 0.42);
+  background: var(--chip);
 }
 
 .extras-card p {
@@ -796,7 +894,7 @@ textarea:focus-visible {
   display: grid;
   place-items: center;
   padding: 24px;
-  background: rgba(28, 20, 29, 0.68);
+  background: var(--scrim);
   z-index: 20;
 }
 
@@ -943,7 +1041,7 @@ textarea:focus-visible {
   display: grid;
   place-items: center;
   padding: 12px;
-  background: rgba(30, 17, 33, 0.42);
+  background: var(--scrim);
   z-index: 30;
 }
 
@@ -1238,7 +1336,7 @@ textarea:focus-visible {
   width: 36px;
   height: 36px;
   padding: 0;
-  border: 1px solid rgba(47, 29, 45, 0.2);
+  border: 1px solid var(--line);
   border-radius: 50%;
   background: rgb(var(--surface-rgb));
   font-size: 1.25rem;
@@ -1578,7 +1676,6 @@ textarea:focus-visible {
   height: 100%;
   place-items: center;
   background: var(--tile-color);
-  color: var(--ink);
   font-size: 0.72rem;
   text-transform: capitalize;
 }
@@ -1909,9 +2006,16 @@ textarea:focus-visible {
   display: grid;
   place-items: center;
   background: var(--tile-color);
-  color: var(--ink);
   font-size: 0.7rem;
   text-transform: capitalize;
+}
+
+/* Category label on a garment-coloured tile. Fixed colours, not the theme's,
+   so it stays readable on any garment colour in light and dark mode. */
+.tile-label {
+  padding: 2px 6px;
+  background: var(--olive);
+  color: var(--pea);
 }
 
 .love-item-identity h3 {
@@ -2046,7 +2150,7 @@ textarea:focus-visible {
 .feedback-kind:has(input:checked) {
   border-color: var(--accent);
   background: var(--chartreuse);
-  color: #1c141d;
+  color: var(--on-chartreuse);
 }
 
 .feedback-note {
@@ -2058,4 +2162,89 @@ textarea:focus-visible {
   margin: 0;
   color: var(--danger);
   font-size: 0.85rem;
+}
+
+/* Retro handheld finish: square pixel corners everywhere, and the blocky
+   pixel font for the app name, page titles, section titles and main buttons.
+   !important is used so these win over the per-screen sizes above. */
+*,
+*::before,
+*::after {
+  border-radius: 0 !important;
+}
+
+h1,
+h2,
+.brand strong,
+.primary-button {
+  font-family: var(--font-pixel);
+  font-size-adjust: none;
+  font-weight: 400 !important;
+  letter-spacing: 0.02em;
+  line-height: 1.5;
+}
+
+h1 {
+  font-size: 1.05rem !important;
+}
+
+h2 {
+  font-size: 0.8rem !important;
+}
+
+.brand strong {
+  font-size: 0.72rem !important;
+}
+
+.primary-button {
+  font-size: 0.7rem !important;
+  text-transform: uppercase;
+}
+
+.primary-button,
+.secondary-button,
+.ghost-button,
+.danger-button,
+.nav-item,
+.checkin-actions button,
+.detail-actions button {
+  border-width: 2px;
+  clip-path: var(--pixel-corners);
+  box-shadow: var(--bevel);
+}
+
+/* The item detail actions had no style of their own; match the other buttons.
+   The remove button keeps its own dashed danger style. */
+.detail-actions button:not(.danger-button) {
+  min-height: 42px;
+  padding: 0.6rem 0.9rem;
+  border: 2px solid var(--line);
+  background: var(--panel-strong);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+/* Pressed: the button sinks in, like a console button. */
+.primary-button:active,
+.secondary-button:active,
+.ghost-button:active,
+.danger-button:active,
+.nav-item:active,
+.checkin-actions button:active,
+.detail-actions button:active {
+  transform: translateY(1px);
+  box-shadow: var(--bevel-pressed);
+}
+
+/* The pixel corners would cut off an outline drawn outside the button, so the
+   keyboard focus ring sits just inside the edge instead. */
+.primary-button:focus-visible,
+.secondary-button:focus-visible,
+.ghost-button:focus-visible,
+.danger-button:focus-visible,
+.nav-item:focus-visible,
+.checkin-actions button:focus-visible,
+.detail-actions button:focus-visible {
+  outline: 3px dashed currentColor;
+  outline-offset: -7px;
 }
