@@ -328,14 +328,70 @@ textarea:focus-visible {
   padding: 16px 16px 10px;
 }
 
+/* Closet HP: a video-game health bar. The one place that uses more than the
+   app's two colours, so it stands out. The section colours, and the dark text
+   on them, are the same in light and dark mode. */
+.health-segment--in_rotation { --hp-color: #3fb3a3; }
+.health-segment--rarely_worn { --hp-color: #e9c46a; }
+.health-segment--needs_care { --hp-color: #f08a5d; }
+.health-segment--ready_to_pass_on { --hp-color: #c48bd6; }
+.health-segment--not_reviewed { --hp-color: #d8c9a3; }
+
+.hp-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  font-family: var(--font-pixel);
+  font-size-adjust: none;
+  font-size: 0.7rem;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.hp-row {
+  display: flex;
+  align-items: center;
+}
+
+/* Pixel corners: a rectangle with each corner cut away by --notch. */
+.hp-heart,
+.health-bar {
+  --notch: 3px;
+  clip-path: polygon(
+    var(--notch) 0, calc(100% - var(--notch)) 0,
+    calc(100% - var(--notch)) var(--notch), 100% var(--notch),
+    100% calc(100% - var(--notch)), calc(100% - var(--notch)) calc(100% - var(--notch)),
+    calc(100% - var(--notch)) 100%, var(--notch) 100%,
+    var(--notch) calc(100% - var(--notch)), 0 calc(100% - var(--notch)),
+    0 var(--notch), var(--notch) var(--notch)
+  );
+}
+
+.hp-heart {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  background: var(--ink);
+  color: var(--bg);
+}
+
+.hp-heart svg {
+  width: 24px;
+  height: 21px;
+}
+
 .health-bar {
   display: flex;
-  overflow: hidden;
-  width: 100%;
-  min-height: 22px;
-  border-radius: 999px;
-  background: var(--panel-strong);
-  border: 1px solid var(--line);
+  flex: 1;
+  gap: 3px;
+  min-width: 0;
+  margin-left: -3px;
+  padding: 4px 4px 4px 7px;
+  background: var(--ink);
 }
 
 .health-segment {
@@ -343,42 +399,56 @@ textarea:focus-visible {
   flex: 1 1 0;
   align-items: center;
   justify-content: center;
-  min-width: 2.2em;
+  min-width: 2.6em;
+  min-height: 28px;
   border: 0;
   padding: 4px 2px;
-  font-size: 0.95rem;
-  font-weight: 700;
-  color: var(--ink);
+  background: var(--hp-color);
+  /* Shine on top, shadow underneath, so the bar looks raised. */
+  box-shadow: inset 0 4px 0 rgba(255, 255, 255, 0.45), inset 0 -5px 0 rgba(0, 0, 0, 0.2);
+  color: var(--olive);
+  font-family: var(--font-pixel);
+  font-size-adjust: none;
+  font-size: 0.62rem;
   cursor: pointer;
 }
 
-.health-segment + .health-segment {
-  border-left: 2px solid var(--line);
+.health-segment:focus-visible {
+  outline: 3px dashed var(--olive);
+  outline-offset: -6px;
 }
 
-/* Patterns are tied to the section, not its position, so they stay the same
-   when an empty section is left out. Two colours only, so sections differ by
-   pattern (solid, stripes, lines) rather than by colour. */
-.health-segment--in_rotation { background: var(--ink); color: var(--bg); }
-.health-segment--needs_care {
-  background: repeating-linear-gradient(135deg, var(--lavender) 0 3px, transparent 3px 7px);
+.health-segment.is-active {
+  box-shadow: inset 0 0 0 3px var(--olive), inset 0 0 0 5px #ffffff;
 }
-.health-segment--rarely_worn {
-  background: repeating-linear-gradient(90deg, var(--lavender) 0 2px, transparent 2px 6px);
+
+.hp-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.95rem;
 }
-.health-segment--ready_to_pass_on {
-  background: repeating-linear-gradient(0deg, var(--lavender) 0 2px, transparent 2px 6px);
+
+.hp-key li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
 }
-.health-segment--not_reviewed { background: var(--panel-strong); }
+
+.hp-swatch {
+  width: 12px;
+  height: 12px;
+  background: var(--hp-color);
+  outline: 2px solid var(--ink);
+}
 
 .health-empty {
   margin: 0;
   color: var(--muted);
   font-size: 0.85rem;
-}
-
-.health-segment.is-active {
-  box-shadow: inset 0 0 0 2px var(--bg), inset 0 0 0 4px var(--ink);
 }
 
 .overview-row {
