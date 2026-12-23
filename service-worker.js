@@ -5,7 +5,7 @@
 // cache first because its URL never changes. Supabase API and Storage
 // requests are never cached.
 
-const CACHE_NAME = "thrifi-shell-v7";
+const CACHE_NAME = "thrifi-shell-v8";
 const SUPABASE_LIBRARY = "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js";
 const APP_SHELL = [
   "./",
@@ -16,6 +16,9 @@ const APP_SHELL = [
   "./icons/icon-192.png",
   "./icons/icon-512.png",
   "./icons/apple-touch-icon.png",
+  "./icons/logo-mark.svg",
+  "./fonts/vt323.woff2",
+  "./fonts/press-start-2p.woff2",
   "./js/main.js",
   "./js/auth.js",
   "./js/config.js",

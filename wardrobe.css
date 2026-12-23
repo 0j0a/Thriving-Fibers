@@ -1,47 +1,69 @@
-:root {
-  color-scheme: light;
-  --bg: #f3efe9;
-  --panel: #fffdf8;
-  --panel-strong: #f8f3ea;
-  --ink: #2f1d2d;
-  --muted: #655a69;
-  --line: #e7dfe4;
-  --chartreuse: #d7f34a;
-  --lavender: #d3c1ef;
-  --sage: #dfe9b8;
-  --rose: #f5c3b9;
-  --shadow: 0 18px 46px rgba(35, 17, 42, 0.12);
-  --accent: #432250;
-  --chip: #f4ebff;
-  --on-accent: #ffffff;
-  --on-chartreuse: #432250;
-  --surface-rgb: 255, 255, 255;
-  --danger: #7a2c4d;
-  --focus-ring: rgba(67, 34, 80, 0.35);
-  font-family: 'DM Sans', Arial, sans-serif;
+/* Retro handheld look: two colours, dark olive and pea green, like an old
+   pocket game screen. Light mode is olive on pea, dark mode swaps them.
+   Garment colours chosen by the user still show in their own colour. */
+@font-face {
+  font-family: 'Press Start 2P';
+  src: url('fonts/press-start-2p.woff2') format('woff2');
+  font-display: swap;
 }
 
-/* Dark mode follows the phone's system setting. Pastel fills (chartreuse,
-   health bar, colour swatches) keep dark text in both themes. */
+@font-face {
+  font-family: 'VT323';
+  src: url('fonts/vt323.woff2') format('woff2');
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+  --olive: #1b2a12;
+  --pea: #b4cc5a;
+  --bg: var(--pea);
+  --panel: #bed566;
+  --panel-strong: #a9c14f;
+  --ink: var(--olive);
+  --muted: #34481f;
+  --line: var(--olive);
+  --chartreuse: var(--olive);
+  --lavender: #8fa83f;
+  --sage: #a9c14f;
+  --rose: #8fa83f;
+  --shadow: none;
+  --accent: var(--olive);
+  --chip: #a9c14f;
+  --on-accent: var(--pea);
+  --on-chartreuse: var(--pea);
+  --surface-rgb: 190, 213, 102;
+  --danger: var(--olive);
+  --focus-ring: rgba(27, 42, 18, 0.55);
+  --scrim: rgba(13, 21, 9, 0.6);
+  --font-pixel: 'Press Start 2P', 'Courier New', monospace;
+  font-family: 'VT323', 'Courier New', monospace;
+  /* VT323 draws small for its size; this scales it to a readable height. */
+  font-size-adjust: 0.52;
+}
+
+/* Dark mode follows the phone's system setting: pea green on dark olive. */
 @media (prefers-color-scheme: dark) {
   :root {
     color-scheme: dark;
-    --bg: #17121a;
-    --panel: #211a25;
-    --panel-strong: #2a2130;
-    --ink: #f1e9f0;
-    --muted: #b5a8b8;
-    --line: #3a3040;
-    --lavender: #6d5a8c;
-    --sage: #4b5634;
-    --rose: #7a4a44;
-    --shadow: 0 18px 46px rgba(0, 0, 0, 0.45);
-    --accent: #d3c1ef;
-    --chip: #2f2638;
-    --on-accent: #1c141d;
-    --surface-rgb: 36, 28, 41;
-    --danger: #f2a7bf;
-    --focus-ring: rgba(211, 193, 239, 0.6);
+    --bg: var(--olive);
+    --panel: #22341a;
+    --panel-strong: #2b4120;
+    --ink: var(--pea);
+    --muted: #94ab4c;
+    --line: var(--pea);
+    --chartreuse: var(--pea);
+    --lavender: #5d7530;
+    --sage: #2b4120;
+    --rose: #5d7530;
+    --accent: var(--pea);
+    --chip: #2b4120;
+    --on-accent: var(--olive);
+    --on-chartreuse: var(--olive);
+    --surface-rgb: 34, 52, 26;
+    --danger: var(--pea);
+    --focus-ring: rgba(180, 204, 90, 0.6);
+    --scrim: rgba(5, 9, 3, 0.75);
   }
 }
 
@@ -144,8 +166,8 @@ body {
 }
 
 .auth-message--error {
-  border-color: rgba(185, 66, 114, 0.25);
-  background: rgba(245, 195, 185, 0.25);
+  border: 2px dashed var(--danger);
+  background: transparent;
   color: var(--danger);
 }
 
@@ -206,11 +228,9 @@ textarea:focus-visible {
   place-items: center;
   width: 32px;
   height: 32px;
-  border-radius: 50%;
-  background: var(--chartreuse);
-  color: var(--on-chartreuse);
-  font-weight: 700;
-  font-size: 1.15rem;
+  background: var(--ink);
+  -webkit-mask: url('icons/logo-mark.svg') center / contain no-repeat;
+  mask: url('icons/logo-mark.svg') center / contain no-repeat;
 }
 
 .brand strong {
@@ -256,12 +276,12 @@ textarea:focus-visible {
   border-color: transparent;
   background: var(--chartreuse);
   color: var(--on-chartreuse);
-  box-shadow: 0 6px 20px rgba(215, 243, 74, 0.28);
 }
 
 .danger-button {
-  border-color: rgba(185, 66, 114, 0.2);
-  background: rgba(245, 195, 185, 0.2);
+  border-style: dashed;
+  border-color: var(--danger);
+  background: transparent;
   color: var(--danger);
 }
 
@@ -327,21 +347,28 @@ textarea:focus-visible {
   padding: 4px 2px;
   font-size: 0.68rem;
   font-weight: 700;
-  color: rgba(0, 0, 0, 0.7);
+  color: var(--ink);
   cursor: pointer;
 }
 
 .health-segment + .health-segment {
-  border-left: 1px solid rgba(0, 0, 0, 0.12);
+  border-left: 2px solid var(--line);
 }
 
-/* Colours are tied to the section, not its position, so they stay the same
-   when an empty section is left out. */
-.health-segment--in_rotation { background: #dfecc2; }
-.health-segment--needs_care { background: #f9d5ac; }
-.health-segment--rarely_worn { background: #e2dabd; }
-.health-segment--ready_to_pass_on { background: #d9c5ef; }
-.health-segment--not_reviewed { background: #e7e7e7; }
+/* Patterns are tied to the section, not its position, so they stay the same
+   when an empty section is left out. Two colours only, so sections differ by
+   pattern (solid, stripes, lines) rather than by colour. */
+.health-segment--in_rotation { background: var(--ink); color: var(--bg); }
+.health-segment--needs_care {
+  background: repeating-linear-gradient(135deg, var(--lavender) 0 3px, transparent 3px 7px);
+}
+.health-segment--rarely_worn {
+  background: repeating-linear-gradient(90deg, var(--lavender) 0 2px, transparent 2px 6px);
+}
+.health-segment--ready_to_pass_on {
+  background: repeating-linear-gradient(0deg, var(--lavender) 0 2px, transparent 2px 6px);
+}
+.health-segment--not_reviewed { background: var(--panel-strong); }
 
 .health-empty {
   margin: 0;
@@ -350,7 +377,7 @@ textarea:focus-visible {
 }
 
 .health-segment.is-active {
-  box-shadow: inset 0 0 0 2px rgba(67, 34, 80, 0.7);
+  box-shadow: inset 0 0 0 2px var(--bg), inset 0 0 0 4px var(--ink);
 }
 
 .overview-row {
@@ -523,7 +550,6 @@ textarea:focus-visible {
   place-items: end start;
   height: 146px;
   padding: 10px;
-  background: linear-gradient(135deg, rgba(var(--surface-rgb), 0.46), transparent 60%);
 }
 
 .piece-photo span {
@@ -651,7 +677,7 @@ textarea:focus-visible {
   display: block;
   height: 100%;
   border-radius: inherit;
-  background: linear-gradient(90deg, var(--lavender), var(--chartreuse));
+  background: var(--chartreuse);
 }
 
 .capture-panel {
@@ -758,7 +784,7 @@ textarea:focus-visible {
   padding: 16px;
   border: 1px dashed var(--line);
   border-radius: 16px;
-  background: rgba(244, 235, 255, 0.42);
+  background: var(--chip);
 }
 
 .extras-card p {
@@ -796,7 +822,7 @@ textarea:focus-visible {
   display: grid;
   place-items: center;
   padding: 24px;
-  background: rgba(28, 20, 29, 0.68);
+  background: var(--scrim);
   z-index: 20;
 }
 
@@ -943,7 +969,7 @@ textarea:focus-visible {
   display: grid;
   place-items: center;
   padding: 12px;
-  background: rgba(30, 17, 33, 0.42);
+  background: var(--scrim);
   z-index: 30;
 }
 
@@ -1238,7 +1264,7 @@ textarea:focus-visible {
   width: 36px;
   height: 36px;
   padding: 0;
-  border: 1px solid rgba(47, 29, 45, 0.2);
+  border: 1px solid var(--line);
   border-radius: 50%;
   background: rgb(var(--surface-rgb));
   font-size: 1.25rem;
@@ -2046,7 +2072,7 @@ textarea:focus-visible {
 .feedback-kind:has(input:checked) {
   border-color: var(--accent);
   background: var(--chartreuse);
-  color: #1c141d;
+  color: var(--on-chartreuse);
 }
 
 .feedback-note {
@@ -2058,4 +2084,49 @@ textarea:focus-visible {
   margin: 0;
   color: var(--danger);
   font-size: 0.85rem;
+}
+
+/* Retro handheld finish: square pixel corners everywhere, and the blocky
+   pixel font for the app name, page titles, section titles and main buttons.
+   !important is used so these win over the per-screen sizes above. */
+*,
+*::before,
+*::after {
+  border-radius: 0 !important;
+}
+
+h1,
+h2,
+.brand strong,
+.primary-button {
+  font-family: var(--font-pixel);
+  font-size-adjust: none;
+  font-weight: 400 !important;
+  letter-spacing: 0.02em;
+  line-height: 1.5;
+}
+
+h1 {
+  font-size: 1.05rem !important;
+}
+
+h2 {
+  font-size: 0.8rem !important;
+}
+
+.brand strong {
+  font-size: 0.72rem !important;
+}
+
+.primary-button {
+  font-size: 0.7rem !important;
+  text-transform: uppercase;
+}
+
+.primary-button,
+.secondary-button,
+.ghost-button,
+.danger-button,
+.nav-item {
+  border-width: 2px;
 }
