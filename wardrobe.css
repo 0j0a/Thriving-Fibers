@@ -2213,6 +2213,16 @@ h2 {
   box-shadow: var(--bevel);
 }
 
+/* The item detail actions had no style of their own; match the other buttons. */
+.detail-actions button {
+  min-height: 42px;
+  padding: 0.6rem 0.9rem;
+  border: 2px solid var(--line);
+  background: var(--panel-strong);
+  color: var(--ink);
+  cursor: pointer;
+}
+
 /* Pressed: the button sinks in, like a console button. */
 .primary-button:active,
 .secondary-button:active,
