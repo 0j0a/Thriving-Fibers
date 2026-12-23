@@ -7,7 +7,13 @@ import { showToast, hideToast } from './toast.js';
 import { renderAll } from './render.js';
 
 export function logWornItems(itemIds, date) {
-  const wornDate = date || getLocalDateString();
+  const today = getLocalDateString();
+  const wornDate = date || today;
+  // Dates are YYYY-MM-DD, so a string comparison is a date comparison.
+  if (wornDate > today) {
+    showToast("You can't log a wear for a future date.");
+    return;
+  }
   const changedIds = [];
   itemIds.forEach(id => {
     const item = findActiveItem(id);

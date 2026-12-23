@@ -5,6 +5,7 @@
   "description": "Thri-Fi: a sustainable wardrobe PWA. Plain HTML, CSS and JavaScript modules; no build step.",
   "scripts": {
     "start": "python3 -m http.server 8080",
-    "test": "node --test tests/*.test.js"
+    "test": "node --test tests/*.test.js",
+    "check:isolation": "node scripts/check-isolation.mjs"
   }
 }

@@ -96,6 +96,7 @@ function renderWornOverview() {
   }).join('');
 
   const dateInput = document.getElementById('wearDateInput');
+  dateInput.max = getLocalDateString();
   if (!dateInput.value) dateInput.value = getLocalDateString();
   dateInput.closest('label').hidden = Boolean(fit);
   document.getElementById('logWornOutfitBtn').hidden = Boolean(fit);

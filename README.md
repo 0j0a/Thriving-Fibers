@@ -31,6 +31,16 @@ The pure logic (sync diffing, filters, escaping, dates) has unit tests that run 
 npm test
 ```
 
+### Check that accounts are kept apart
+
+Before inviting testers, check against the live Supabase project that one account cannot read, change or delete another account's garments, settings, feedback or photos. Sign up two throwaway test accounts in the app first, then run:
+
+```bash
+TEST_A_EMAIL=... TEST_A_PASSWORD=... TEST_B_EMAIL=... TEST_B_PASSWORD=... npm run check:isolation
+```
+
+It adds one test garment and photo to account A, tries to reach them as account B, and removes them again. Every line should say PASS.
+
 ## Deploy
 
 Deploy the repository root as a static site (Netlify: no build command, publish directory `.`). After changing any file in the app shell, bump `CACHE_NAME` in `service-worker.js` so installed apps pick up the new version.
@@ -71,3 +81,5 @@ order by f.created_at desc;
 | `js/views/` | One module per screen (`tester.js`: welcome screen and feedback form) |
 | `supabase/schema.sql` | Database, storage and security setup |
 | `tests/` | Unit tests (`npm test`) |
+| `scripts/check-isolation.mjs` | Two-account security check against Supabase (`npm run check:isolation`) |
+| `icons/` | PNG app icons for Android install and the iPhone home screen |
