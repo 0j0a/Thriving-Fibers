@@ -2213,8 +2213,9 @@ h2 {
   box-shadow: var(--bevel);
 }
 
-/* The item detail actions had no style of their own; match the other buttons. */
-.detail-actions button {
+/* The item detail actions had no style of their own; match the other buttons.
+   The remove button keeps its own dashed danger style. */
+.detail-actions button:not(.danger-button) {
   min-height: 42px;
   padding: 0.6rem 0.9rem;
   border: 2px solid var(--line);
