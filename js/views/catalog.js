@@ -19,19 +19,29 @@ export function renderOverview() {
   document.getElementById('overviewSentence').textContent = `Your pieces have been with you ${average.toFixed(1)} years on average.`;
   document.getElementById('overviewCard').hidden = !state.showOverview;
 
-  const total = active.length || 1;
-  const barMarkup = SEGMENT_ORDER.map(key => {
-    const count = active.filter(item => getSegmentForItem(item) === key).length;
-    const width = (count / total) * 100;
-    const activeClass = state.segment === key ? ' is-active' : '';
-    const segmentName = SEGMENTS.find(segment => segment.key === key)?.label || key;
-    return `
-      <button class="health-segment${activeClass}" data-segment="${key}" type="button" style="width:${width}%" title="${segmentName}: ${count}">
-        <span>${count}</span>
-      </button>
-    `;
-  }).join('');
-  document.getElementById('segmentStrip').innerHTML = `<div class="health-bar" aria-label="Closet health overview">${barMarkup}</div>`;
+  // Only sections that hold pieces are drawn. Each grows with its count but
+  // never gets narrower than its number, so small sections stay readable.
+  const segments = SEGMENT_ORDER
+    .map(key => ({
+      key,
+      count: active.filter(item => getSegmentForItem(item) === key).length,
+      label: SEGMENTS.find(segment => segment.key === key)?.label || key
+    }))
+    .filter(segment => segment.count > 0);
+  const strip = document.getElementById('segmentStrip');
+  if (!segments.length) {
+    strip.innerHTML = '<p class="health-empty">Add your first piece to see how your closet is doing.</p>';
+  } else {
+    const barMarkup = segments.map(({ key, count, label }) => {
+      const activeClass = state.segment === key ? ' is-active' : '';
+      return `
+        <button class="health-segment health-segment--${key}${activeClass}" data-segment="${key}" type="button" style="flex-grow:${count}" title="${esc(label)}: ${count}" aria-label="${esc(label)}: ${count}" aria-pressed="${state.segment === key}">
+          <span>${count}</span>
+        </button>
+      `;
+    }).join('');
+    strip.innerHTML = `<div class="health-bar" role="group" aria-label="Closet health overview">${barMarkup}</div>`;
+  }
 
   document.getElementById('showOverviewToggle').checked = state.showOverview;
   document.getElementById('frequencySetting').value = state.frequency;
